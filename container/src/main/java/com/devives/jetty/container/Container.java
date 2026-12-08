@@ -425,7 +425,7 @@ public final class Container extends AbstractLifeCycle implements AutoCloseable 
         public void handleStarting(Object oServer) {
             serverConstructed_ = true;
             delegate_.handleStarting(oServer);
-            getPublisher().publish(listener -> ((Container.Listener) listener).onServerConstructed(oServer));
+            getPublisher().ifPresent(p -> p.publish(listener -> ((Container.Listener) listener).onServerConstructed(oServer)));
         }
 
         @Override
